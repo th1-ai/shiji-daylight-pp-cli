@@ -1,0 +1,49 @@
+{
+  "api_name": "shiji-daylight",
+  "base_url": "https://api.shijigroup.com/daylight",
+  "description": "CLI for shiji-daylight",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "format": "Bearer {SHIJI_DAYLIGHT_TOKEN}",
+    "env_vars": [
+      "SHIJI_DAYLIGHT_TOKEN"
+    ],
+    "env_var_specs": [
+      {
+        "name": "SHIJI_DAYLIGHT_TOKEN",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "announcements_get",
+      "description": "Get an announcement by ID. Required: id.",
+      "method": "GET",
+      "path": "/announcements/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The announcement identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "announcements_list",
+      "description": "List all announcements. Returns array.",
+      "method": "GET",
+      "path": "/announcements",
+      "params": []
+    }
+  ]
+}

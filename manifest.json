@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "shiji-daylight-pp-mcp",
+  "display_name": "Shiji Daylight",
+  "version": "0.0.0",
+  "description": "CLI for shiji-daylight",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/shiji-daylight-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/shiji-daylight-pp-mcp",
+      "args": [],
+      "env": {
+        "SHIJI_DAYLIGHT_TOKEN": "${user_config.shiji_daylight_token}"
+      }
+    }
+  },
+  "user_config": {
+    "shiji_daylight_token": {
+      "type": "string",
+      "title": "SHIJI_DAYLIGHT_TOKEN",
+      "description": "Sets SHIJI_DAYLIGHT_TOKEN for the Shiji Daylight MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}
